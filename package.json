@@ -1,0 +1,24 @@
+{
+  "name": "lukit-plugin-image-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "对标 JPEGView (sylikc) 的高速极简 Lukit 图片查看器插件，基于 Rust WASM 实时图像处理与多格式解码引擎打造",
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "test:rust": "node scripts/build-wasm.mjs --test",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "build:all": "npm run build:wasm && npm run build",
+    "pack": "npm run build:all && node scripts/pack.mjs",
+    "link": "npm run build:all && node scripts/link-local.mjs"
+  },
+  "dependencies": {
+    "@taolito/lukit-plugin-sdk": "^0.2.58"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

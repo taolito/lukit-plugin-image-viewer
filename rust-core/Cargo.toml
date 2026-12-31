@@ -1,0 +1,15 @@
+[package]
+name = "image-viewer-core"
+version = "0.1.0"
+edition = "2021"
+description = "Pure Rust WebAssembly real-time image DSP, geometry transform, histogram, EXIF/GPS parser, and PSD/TGA/QOI/PNM/HDR/GIF decoder core for lukit-plugin-image-viewer"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

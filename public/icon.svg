@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="iv-bg" x1="12" y1="12" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D6EFD"/>
+      <stop offset="52%" stop-color="#1A8CFF"/>
+      <stop offset="100%" stop-color="#20C997"/>
+    </linearGradient>
+    <linearGradient id="iv-peak" x1="34" y1="54" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D8F3FF" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#iv-bg)"/>
+  <rect x="24" y="28" width="80" height="72" rx="14" stroke="#FFFFFF" stroke-width="5.5" fill="#FFFFFF" fill-opacity="0.1"/>
+  <circle cx="46" cy="49" r="7.5" fill="#FFE066"/>
+  <path d="M29 90L53 62C55.2 59.4 59.2 59.5 61.3 62.2L73 77L82.5 66.8C84.7 64.4 88.5 64.6 90.5 67.2L99 78.5V88C99 91.9 95.9 95 92 95H36C32.1 95 29 91.9 29 88V90Z" fill="url(#iv-peak)"/>
+  <path d="M90 22V34M84 28H96" stroke="#DFF8FF" stroke-width="4" stroke-linecap="round"/>
+</svg>

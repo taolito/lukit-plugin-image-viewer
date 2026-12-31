@@ -1,0 +1,217 @@
+{
+  "id": "image-viewer",
+  "name": "图片查看器",
+  "version": "0.1.0",
+  "minHostVersion": "0.2.58",
+  "category": "productivity",
+  "author": "taolito",
+  "description": "对标 JPEGView (sylikc) 的高速极简图片查看器：Rust WASM 实时调色/LDC 局部明暗/USM 锐化/透视拉直、PSD/TGA/QOI/HDR/RAW/HEIC 多格式支持、EXIF/GPS/直方图 HUD、GIF 逐帧与离线 OCR。",
+  "detailDescription": "「图片查看器」参考开源经典 **JPEGView (sylikc)** 打造，深度集成 Lukit v0.2.58 媒体作用域（`lukitmedia://`）、系统文件关联（双击直开）与离线 OCR 能力。核心像素管线与扩展解码器采用 **纯 Rust 编译为 WebAssembly**，零外部运行时依赖，提供毫秒级实时调色、LDC 局部明暗平衡、自动对比/色偏校正（ACC）、USM 锐化、色彩平衡、自由角度拉直与透视校正、裁剪导出、PSD/TGA/QOI/PNM/HDR 解码、多容器 EXIF/GPS 解析以及 GIF 逐帧播放控制。",
+  "icon": "icon.svg",
+  "entry": "index.html",
+  "settingsEntry": "settings.html",
+  "placeholder": "粘贴图片路径、拖入本地图片，或回车打开图片查看器...",
+  "seedInputFromAttachment": "none",
+  "screenshots": [
+    "screenshots/preview-1-dsp.webp",
+    "screenshots/preview-2-crop.webp",
+    "screenshots/preview-3-settings.webp"
+  ],
+  "highlights": [
+    "Rust WASM 实时图像引擎：ACC 自动校色 (F5)、LDC 局部明暗平衡 (F6)、风景增强 (L)、USM 锐化、三轴色彩平衡与实时 RGB 直方图",
+    "广泛格式兼容：原生极速显示 PNG/JPG/WebP/GIF/AVIF/SVG，宿主 WIC 支持 HEIC/TIFF/RAW，Rust 内核内置 PSD (8-bit)/TGA/QOI/PNM/HDR 与 GIF 逐帧控制",
+    "JPEGView 极简交互：无边框悬浮 HUD (Shift+F11)、置顶钉住 (Shift+F12)、胶片缩略图条、原图分屏对比、取色放大镜、自由旋转/透视校正与可视化裁剪",
+    "深度系统集成：一键注册系统默认打开方式、资源管理器自然排序与目录实时监听、回收站删除、重命名、设壁纸与离线 OCR 识字"
+  ],
+  "permissions": [
+    "window.create",
+    "window.overlay",
+    "media.read",
+    "attachment.read",
+    "fs.read",
+    "fs.write",
+    "fs.trash",
+    "dialog.openFile",
+    "dialog.saveFile",
+    "clipboard.read",
+    "clipboard.write",
+    "clipboard.readImage",
+    "clipboard.writeImage",
+    "shell.open",
+    "shell.revealInExplorer",
+    "system.fileAssociation",
+    "system.wallpaper",
+    "ocr.read",
+    "storage.read",
+    "storage.write",
+    "notification.send",
+    "tray.menu"
+  ],
+  "fileAssociations": [
+    {
+      "extensions": [
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "gif",
+        "bmp",
+        "ico",
+        "svg",
+        "avif",
+        "heic",
+        "heif",
+        "tif",
+        "tiff",
+        "tga",
+        "psd",
+        "qoi",
+        "pnm",
+        "ppm",
+        "pgm",
+        "pbm",
+        "hdr",
+        "dng",
+        "cr2",
+        "nef",
+        "arw",
+        "raf",
+        "orf",
+        "rw2"
+      ],
+      "label": "Lukit 图片查看器",
+      "mimeTypes": [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif",
+        "image/bmp",
+        "image/x-icon",
+        "image/svg+xml",
+        "image/avif",
+        "image/heic",
+        "image/heif",
+        "image/tiff",
+        "image/vnd.adobe.photoshop",
+        "image/x-tga"
+      ],
+      "featureCode": "viewer",
+      "windowId": "viewer",
+      "defaultHandler": true
+    }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "title": "快速打开面板",
+      "kind": "main",
+      "default": true,
+      "entry": "index.html",
+      "route": "/",
+      "shortcut": {
+        "allow": true
+      }
+    },
+    {
+      "id": "viewer",
+      "title": "图片查看器窗口",
+      "kind": "window",
+      "entry": "viewer.html",
+      "windowMode": {
+        "mode": "custom",
+        "entry": "viewer.html",
+        "widthPercent": 82,
+        "heightPercent": 86,
+        "anchor": "center",
+        "transparent": false,
+        "decorations": false,
+        "resizable": true,
+        "alwaysOnTop": false,
+        "hideOnBlur": true,
+        "hideMainWindow": true,
+        "skipTaskbar": true,
+        "reusable": true,
+        "shadow": true,
+        "focus": true,
+        "performanceProfile": "high"
+      },
+      "shortcut": {
+        "allow": true,
+        "suggested": "Alt+Shift+I"
+      }
+    },
+    {
+      "id": "settings",
+      "title": "图片查看器设置",
+      "kind": "main",
+      "entry": "index.html",
+      "route": "/settings",
+      "shortcut": {
+        "allow": false
+      }
+    }
+  ],
+  "features": [
+    {
+      "code": "viewer",
+      "explain": "图片查看器",
+      "cmds": [
+        "img",
+        "image",
+        "view",
+        "jpegview",
+        "看图",
+        "图片",
+        "图片查看器",
+        "图库"
+      ],
+      "fileCmds": [
+        {
+          "fileType": "file",
+          "extensions": [
+            "png",
+            "jpg",
+            "jpeg",
+            "webp",
+            "gif",
+            "bmp",
+            "ico",
+            "svg",
+            "avif",
+            "heic",
+            "heif",
+            "tif",
+            "tiff",
+            "tga",
+            "psd",
+            "qoi",
+            "pnm",
+            "ppm",
+            "pgm",
+            "pbm",
+            "hdr",
+            "dng",
+            "cr2",
+            "nef",
+            "arw",
+            "raf",
+            "orf",
+            "rw2"
+          ]
+        }
+      ],
+      "imageCmd": true,
+      "matchPluginName": true
+    },
+    {
+      "code": "settings",
+      "explain": "图片查看器设置",
+      "cmds": [
+        "图片查看器设置",
+        "看图设置",
+        "image viewer settings"
+      ],
+      "matchPluginName": false
+    }
+  ]
+}

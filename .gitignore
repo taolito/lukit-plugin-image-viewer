@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+rust-core/target/
+public/pkg/*.wasm
+*.zip
+.DS_Store
+Thumbs.db
